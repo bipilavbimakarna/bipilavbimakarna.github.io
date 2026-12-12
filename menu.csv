@@ -21,9 +21,9 @@ Makarna,Napolitan,"Napolitan sos, kuru fesleğen, parmesan, çeri domates.",270,
 Tavuk Tabakları,Izgara Tavuk,"Makarna, salata.",400,,Yeni,Var,
 Tavuk Tabakları,B.B.Q Soslu Tavuk,"Makarna, salata.",400,,Yeni,Var,
 Tavuk Tabakları,Köri Soslu Tavuk,"Makarna, salata.",400,,Yeni,Var,
-Burger,Cheese,"110 gr burger köftesi, cheddar, karamelize soğan, çıtır soğan, el yapımı burger sos.",550,,,Var,cheese.jpg
-Burger,Trüflü Mushroom,"110 gr burger köftesi, cheddar, mantar, soğan, çıtır soğan, trüf yağı, özel burger sos.",570,,,Var,truflu.jpg
-Burger,B.B.Q Bacon,"110 gr burger köftesi, cheddar, çıtır soğan, dana bacon, iceberg, B.B.Q sos, jalapeno, karamelize soğan, özel burger sos.",600,,Çok Satan,Var,bbq-bacon.jpg
+Burger,Cheese,"110 gr burger köftesi, cheddar, karamelize soğan, çıtır soğan, el yapımı burger sos. Yanında kaşık patates ile.",550,,,Var,cheese.jpg
+Burger,Trüflü Mushroom,"110 gr burger köftesi, cheddar, mantar, soğan, çıtır soğan, trüf yağı, özel burger sos. Yanında kaşık patates ile.",570,,,Var,truflu.jpg
+Burger,B.B.Q Bacon,"110 gr burger köftesi, cheddar, çıtır soğan, dana bacon, iceberg, B.B.Q sos, jalapeno, karamelize soğan, özel burger sos. Yanında kaşık patates ile.",600,,Çok Satan,Var,bbq-bacon.jpg
 Burger,Extra Köfte,,200,,,Var,
 Atıştırmalıklar,Patates Tabağı,,,,Yeni,Var,
 Atıştırmalıklar,Mix Kızartma Tabağı,,,,Yeni,Var,
@@ -34,7 +34,7 @@ Atıştırmalıklar,Mix Kızartma Tabağı,,,,Yeni,Var,
 İçecekler,Sprite,,80,,,Var,
 İçecekler,Fanta,,80,,,Var,
 İçecekler,1 lt Coca Cola,,150,,,Var,
-Makarna,Vejeteryan Penne,,,,Yeni,Var,vejeteryan-penne.jpg
+Makarna,Vejeteryan Penne,,,,Yeni,Var,
 Makarna,Fettuccine Alfredo,,,,Yeni,Var,fettuccine-alfredo.jpg
 Menüler,Alfredo Penne Cola Menü,Alfredo penne ve kutu kola.,,,Yeni,Var,alfredo-cola-menu.jpg
 Menüler,Tavuklu Pilav Menü,,,,Yeni,Var,tavuklu-pilav-menu.jpg

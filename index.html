@@ -25,6 +25,13 @@ img{display:block;max-width:100%}
 /* Üst kısım */
 .hero{position:relative;background:var(--komur);color:var(--krem);padding:calc(28px + var(--safe-top)) 20px 34px;overflow:hidden;text-align:center}
 .hero::before{content:"";position:absolute;inset:auto -20% -60% -20%;height:120%;background:radial-gradient(closest-side,rgba(232,100,27,.55),rgba(245,197,24,.15) 60%,transparent);pointer-events:none}
+body.zemin::before{content:"";position:fixed;inset:0;background:var(--komur) var(--zemin) center/cover no-repeat;opacity:.5;z-index:-1;pointer-events:none}
+body.zemin{background:#E9E1D2;position:relative;z-index:0}
+body.zemin .sub,body.zemin .legend,body.zemin .empty{color:var(--sari);font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.55)}
+.hero.foto{background:var(--komur) var(--hero) center/cover no-repeat}
+.hero.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,28,28,.55) 0%,rgba(28,28,28,.62) 45%,rgba(28,28,28,.9) 100%);pointer-events:none}
+.hero.foto::before{z-index:1;opacity:.6}
+.hero.foto>*{z-index:2}
 .hero img{width:132px;height:auto;margin:0 auto 10px;position:relative;filter:drop-shadow(0 8px 24px rgba(232,100,27,.35))}
 .hero h1{font-family:"Archivo Black";font-size:30px;letter-spacing:.5px;line-height:1;position:relative;text-transform:uppercase}
 .hero h1 span{color:var(--sari);display:block}
@@ -206,7 +213,6 @@ function pricesHTML(it,k){
   const p=[];const l1=k["Fiyat 1 Adı"],l2=k["Fiyat 2 Adı"];
   if(it["Fiyat 1"])p.push(`<span class="price">${l1?`<small>${esc(l1)}</small>`:""}${fmt(it["Fiyat 1"])}</span>`);
   if(it["Fiyat 2"])p.push(`<span class="price">${l2?`<small>${esc(l2)}</small>`:""}${fmt(it["Fiyat 2"])}</span>`);
-  if(!p.length)p.push(`<span class="price sor">Fiyat için personele sorun</span>`);
   return p.join("");
 }
 

@@ -213,7 +213,6 @@ function pricesHTML(it,k){
   const p=[];const l1=k["Fiyat 1 Adı"],l2=k["Fiyat 2 Adı"];
   if(it["Fiyat 1"])p.push(`<span class="price">${l1?`<small>${esc(l1)}</small>`:""}${fmt(it["Fiyat 1"])}</span>`);
   if(it["Fiyat 2"])p.push(`<span class="price">${l2?`<small>${esc(l2)}</small>`:""}${fmt(it["Fiyat 2"])}</span>`);
-  if(!p.length)p.push(`<span class="price sor">Fiyat için personele sorun</span>`);
   return p.join("");
 }
 

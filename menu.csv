@@ -1,38 +1,40 @@
 Kategori,Ürün,Açıklama,Fiyat 1,Fiyat 2,Etiket,Durum,Foto
 Pilav,Tavuklu,"100 gr tavuk, tereyağlı pilav, garnitür.",170,230,Çok Satan,Var,tavuklu.jpg
 Pilav,Çiğerli,"Arnavut tavuk ciğeri, garnitür.",170,230,,Var,cigerli.jpg
-Pilav,Karışık,"Tavuk ciğer karışık pilav, garnitür.",180,240,,Var,karisik.jpg
-Pilav,Izgara Tavuk Pilav,"Izgara tavuk, tereyağlı pilav, garnitür.",,,Yeni,Var,
-Pilav,Special Bowl,,,,Yeni,Var,
-Pilav,Sporcu Menü,"160 gr tavuk, garnitür, ayran hediye.",230,280,,Var,
-Soslu Pilav,Kremalı Tavuklu,"100 gr tavuk, garnitür.",210,300,,Var,kremali.jpg
-Soslu Pilav,Chili Soslu Tavuklu,"100 gr tavuk, garnitür.",210,300,Acı,Var,chili.jpg
-Soslu Pilav,B.B.Q Soslu Tavuklu,"100 gr tavuk, garnitür.",210,300,,Var,bbq.jpg
-Soslu Pilav,Köri Soslu Tavuklu,"100 gr tavuk, garnitür.",210,300,,Var,kori.jpg
-Makarna,Alfredo Classic,"80 gr tavuk, mantar, çeri domates, parmesan.",280,330,,Var,alfredo.jpg
-Makarna,Altın Köri,"80 gr tavuk, mantar, çeri domates, parmesan.",280,,,Var,altin-kori.jpg
-Makarna,İsli B.B.Q,"80 gr tavuk, mısır, çeri domates, parmesan.",280,,,Var,isli-bbq.jpg
-Makarna,Pesto,"Özel pesto sos, parmesan, çeri domates.",270,,,Var,
-Makarna,Bianco Parmesan,"Parmesan peyniri, çeri domates.",270,330,,Var,
-Makarna,Chipotle,"80 gr tavuk, chipotle, parmesan, çeri domates.",280,,Acı,Var,chipotle.jpg
-Makarna,Chef's Special,"100 gr tavuk, mantar, mısır, zeytin, hot chili, parmesan, çeri domates.",300,,Şefin Önerisi,Var,
-Makarna,Arrabbiata,"Arrabbiata sos, zeytin, kuru fesleğen, parmesan, çeri domates.",260,,Acı,Var,arrabbiata.jpg
-Makarna,Napolitan,"Napolitan sos, kuru fesleğen, parmesan, çeri domates.",250,,,Var,
-Tavuk Tabakları,Izgara Tavuk,"Makarna, salata.",,,Yeni,Var,
-Tavuk Tabakları,B.B.Q Soslu Tavuk,"Makarna, salata.",,,Yeni,Var,
-Tavuk Tabakları,Köri Soslu Tavuk,"Makarna, salata.",,,Yeni,Var,
-Burger,Cheese,"110 gr burger köftesi, cheddar, karamelize soğan, çıtır soğan, el yapımı burger sos.",400,,,Var,cheese.jpg
-Burger,Trüflü Mushroom,"110 gr burger köftesi, cheddar, mantar, soğan, çıtır soğan, trüf yağı, özel burger sos.",420,,,Var,truflu.jpg
-Burger,B.B.Q Bacon,"110 gr burger köftesi, cheddar, çıtır soğan, dana bacon, iceberg, B.B.Q sos, jalapeno, karamelize soğan, özel burger sos.",440,,Çok Satan,Var,bbq-bacon.jpg
-Burger,Extra Köfte,,150,,,Var,
-Crispy Wrap,Crispy Chicken,"Çıtır tavuk göğsü, marul, domates ve sarımsaklı mayonez; lavaşta.",310,,,Var,
-Crispy Wrap,Spicy Cheddar Crispy,"Acılı çıtır tavuk göğsü, cheddar, marul, karamelize soğan ve özel acı sos; lavaşta.",340,,Acı,Var,
+Pilav,Karışık,"Tavuk ciğer karışık pilav, garnitür.",190,240,,Var,karisik.jpg
+Pilav,Izgara Tavuk Pilav,"Izgara tavuk, tereyağlı pilav, garnitür.",,220,Yeni,Var,
+Pilav,Special Bowl,,,250,Yeni,Var,
+Menüler,Sporcu Pilav Menü,"160 gr tavuk, garnitür, ayran hediye.",240,290,,Var,
+Soslu Pilav,Kremalı Tavuklu,"100 gr tavuk, garnitür.",230,320,,Var,kremali.jpg
+Soslu Pilav,Chili Soslu Tavuklu,"100 gr tavuk, garnitür.",230,320,Acı,Var,chili.jpg
+Soslu Pilav,B.B.Q Soslu Tavuklu,"100 gr tavuk, garnitür.",230,320,,Var,bbq.jpg
+Soslu Pilav,Köri Soslu Tavuklu,"100 gr tavuk, garnitür.",230,320,,Var,kori.jpg
+Makarna,Alfredo Classic,"80 gr tavuk, mantar, çeri domates, parmesan.",300,350,,Var,alfredo.jpg
+Makarna,Altın Köri,"80 gr tavuk, mantar, çeri domates, parmesan.",300,,,Var,altin-kori.jpg
+Makarna,İsli B.B.Q,"80 gr tavuk, mısır, çeri domates, parmesan.",300,,,Var,isli-bbq.jpg
+Makarna,Pesto,"Özel pesto sos, parmesan, çeri domates.",290,,,Var,
+Makarna,Bianco Parmesan,"Parmesan peyniri, çeri domates.",290,330,,Var,
+Makarna,Chipotle,"80 gr tavuk, chipotle, parmesan, çeri domates.",300,,Acı,Var,chipotle.jpg
+Makarna,Chef's Special,"100 gr tavuk, mantar, mısır, zeytin, hot chili, parmesan, çeri domates.",320,,Şefin Önerisi,Var,
+Makarna,Arrabbiata,"Arrabbiata sos, zeytin, kuru fesleğen, parmesan, çeri domates.",280,,Acı,Var,arrabbiata.jpg
+Makarna,Napolitan,"Napolitan sos, kuru fesleğen, parmesan, çeri domates.",270,,,Var,
+Tavuk Tabakları,Izgara Tavuk,"Makarna, salata.",400,,Yeni,Var,
+Tavuk Tabakları,B.B.Q Soslu Tavuk,"Makarna, salata.",400,,Yeni,Var,
+Tavuk Tabakları,Köri Soslu Tavuk,"Makarna, salata.",400,,Yeni,Var,
+Burger,Cheese,"110 gr burger köftesi, cheddar, karamelize soğan, çıtır soğan, el yapımı burger sos.",550,,,Var,cheese.jpg
+Burger,Trüflü Mushroom,"110 gr burger köftesi, cheddar, mantar, soğan, çıtır soğan, trüf yağı, özel burger sos.",570,,,Var,truflu.jpg
+Burger,B.B.Q Bacon,"110 gr burger köftesi, cheddar, çıtır soğan, dana bacon, iceberg, B.B.Q sos, jalapeno, karamelize soğan, özel burger sos.",600,,Çok Satan,Var,bbq-bacon.jpg
+Burger,Extra Köfte,,200,,,Var,
 Atıştırmalıklar,Patates Tabağı,,,,Yeni,Var,
 Atıştırmalıklar,Mix Kızartma Tabağı,,,,Yeni,Var,
 İçecekler,Ayran 200 ml,,30,,,Var,
 İçecekler,Ayran 330 ml,,40,,,Var,
-İçecekler,Coca Cola / Zero,,70,,,Var,
-İçecekler,Fuse Tea,,70,,,Var,
-İçecekler,Sprite,,70,,,Var,
-İçecekler,Fanta,,70,,,Var,
+İçecekler,Coca Cola / Zero,,80,,,Var,
+İçecekler,Fuse Tea,,80,,,Var,
+İçecekler,Sprite,,80,,,Var,
+İçecekler,Fanta,,80,,,Var,
 İçecekler,1 lt Coca Cola,,150,,,Var,
+Makarna,Vejeteryan Penne,,,,Yeni,Var,vejeteryan-penne.jpg
+Makarna,Fettuccine Alfredo,,,,Yeni,Var,fettuccine-alfredo.jpg
+Menüler,Alfredo Penne Cola Menü,Alfredo penne ve kutu kola.,,,Yeni,Var,alfredo-cola-menu.jpg
+Menüler,Tavuklu Pilav Menü,,,,Yeni,Var,tavuklu-pilav-menu.jpg

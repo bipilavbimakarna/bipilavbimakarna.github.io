@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bi Pilav Bi Makarna · Menü</title>
+<meta name="theme-color" content="#1C1C1C">
+<meta name="description" content="Bi Pilav Bi Makarna dijital menü">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sari:#F5C518; --alev:#E8641B; --komur:#1C1C1C; --krem:#F4EEE2;
+  --kart:#FFFBF4; --cizgi:#E6DCCB; --yazi2:#6B6259;
+  --safe-top:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:Archivo,system-ui,sans-serif;background:var(--krem);color:var(--komur);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.wrap{max-width:640px;margin:0 auto}
+
+/* Üst kısım */
+.hero{position:relative;background:var(--komur);color:var(--krem);padding:calc(28px + var(--safe-top)) 20px 34px;overflow:hidden;text-align:center}
+.hero::before{content:"";position:absolute;inset:auto -20% -60% -20%;height:120%;background:radial-gradient(closest-side,rgba(232,100,27,.55),rgba(245,197,24,.15) 60%,transparent);pointer-events:none}
+.hero.foto{background:var(--komur) var(--hero) center/cover no-repeat}
+.hero.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,28,28,.55) 0%,rgba(28,28,28,.62) 45%,rgba(28,28,28,.9) 100%);pointer-events:none}
+.hero.foto::before{z-index:1;opacity:.6}
+.hero.foto>*{z-index:2}
+.hero img{width:132px;height:auto;margin:0 auto 10px;position:relative;filter:drop-shadow(0 8px 24px rgba(232,100,27,.35))}
+.hero h1{font-family:"Archivo Black";font-size:30px;letter-spacing:.5px;line-height:1;position:relative;text-transform:uppercase}
+.hero h1 span{color:var(--sari);display:block}
+.hero p{position:relative;margin-top:8px;font-size:13px;letter-spacing:4px;text-transform:uppercase;color:rgba(244,238,226,.7)}
+
+/* Arama */
+.search{display:block;position:relative;margin:-22px 16px 0;z-index:3}
+.search input{width:100%;height:46px;border-radius:999px;border:0;background:var(--kart);padding:0 18px 0 46px;font:500 15px Archivo,sans-serif;color:var(--komur);box-shadow:0 8px 24px rgba(28,28,28,.12);outline:none}
+.search input:focus{box-shadow:0 0 0 2px var(--alev),0 8px 24px rgba(28,28,28,.12)}
+.search svg{position:absolute;left:16px;top:13px;width:20px;height:20px;color:var(--yazi2)}
+
+/* Kategori şeridi */
+.tabs{position:sticky;top:0;z-index:5;background:rgba(244,238,226,.92);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);margin-top:14px;padding:calc(10px + var(--safe-top)) 0 10px;border-bottom:1px solid transparent;transition:border-color .2s}
+.tabs.stuck{border-bottom-color:var(--cizgi)}
+.tabs .row{display:flex;gap:8px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.tabs .row::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1.5px solid var(--cizgi);background:var(--kart);color:var(--komur);border-radius:999px;padding:9px 15px;font:600 14px Archivo,sans-serif;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.tab.on{background:var(--komur);border-color:var(--komur);color:var(--sari)}
+
+/* Bölümler */
+main{padding:6px 16px 40px}
+section{padding-top:22px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:4px}
+.sec-head h2{font-family:"Archivo Black";font-size:26px;line-height:1.05;text-transform:uppercase;color:var(--komur)}
+.sec-head h2::after{content:"";display:block;width:38px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--alev),var(--sari));margin-top:8px}
+.legend{display:flex;gap:6px;font:700 11px Archivo;color:var(--yazi2);letter-spacing:.5px;text-transform:uppercase;padding-bottom:6px}
+.sub{color:var(--yazi2);font-size:14px;margin:8px 0 2px}
+.note{margin-top:12px;background:var(--komur);color:var(--sari);border-radius:14px;padding:11px 14px;font:600 13px Archivo;display:flex;gap:8px;align-items:center}
+.note::before{content:"★";color:var(--alev)}
+
+/* Ürün kartı */
+.items{display:grid;gap:10px;margin-top:12px}
+.item{display:flex;gap:14px;align-items:center;background:var(--kart);border-radius:18px;padding:12px;border:1px solid var(--cizgi);position:relative;text-align:left;width:100%;font:inherit;color:inherit}
+.item.has-img{cursor:pointer}
+.item.has-img:active{transform:scale(.985)}
+.thumb{flex:none;width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--krem);box-shadow:0 6px 14px rgba(28,28,28,.12)}
+.body{flex:1;min-width:0}
+.name{font:700 16px Archivo;line-height:1.2;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.desc{font-size:13px;line-height:1.4;color:var(--yazi2);margin-top:4px}
+.badge{font:700 10px Archivo;letter-spacing:.4px;text-transform:uppercase;border-radius:6px;padding:3px 6px;background:var(--sari);color:var(--komur)}
+.badge.yeni{background:var(--alev);color:#fff}
+.badge.aci{background:#C62828;color:#fff}
+.badge.sef{background:var(--komur);color:var(--sari)}
+.prices{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.price{display:inline-flex;align-items:baseline;gap:5px;background:var(--krem);border-radius:999px;padding:5px 11px;font:800 15px Archivo;color:var(--komur)}
+.price small{font:700 10px Archivo;color:var(--alev);letter-spacing:.4px;text-transform:uppercase}
+.price.sor{font:600 12px Archivo;color:var(--yazi2)}
+.item.tukendi{opacity:.55}
+.item.tukendi .thumb{filter:grayscale(1)}
+.item.tukendi::after{content:"Tükendi";position:absolute;top:10px;right:10px;font:800 10px Archivo;letter-spacing:.5px;text-transform:uppercase;background:var(--komur);color:#fff;border-radius:6px;padding:3px 7px}
+
+.empty{text-align:center;color:var(--yazi2);padding:40px 0;display:none}
+
+/* Detay penceresi */
+.sheet-bg{position:fixed;inset:0;background:rgba(28,28,28,.55);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;background:var(--kart);border-radius:26px 26px 0 0;padding:14px 20px calc(26px + env(safe-area-inset-bottom,0px));transform:translateY(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1);z-index:21}
+.open .sheet-bg{opacity:1;pointer-events:auto}
+.open .sheet{transform:none}
+.sheet .grab{width:44px;height:5px;border-radius:3px;background:var(--cizgi);margin:0 auto 14px}
+.sheet img{width:min(300px,80vw);aspect-ratio:1;object-fit:cover;border-radius:50%;margin:0 auto 16px;box-shadow:0 14px 30px rgba(28,28,28,.2)}
+.sheet h3{font-family:"Archivo Black";font-size:24px;text-transform:uppercase;line-height:1.1}
+.sheet .desc{font-size:15px;margin-top:8px}
+.sheet .prices{margin-top:14px}
+.sheet .price{font-size:18px;padding:7px 14px}
+
+footer{background:var(--komur);color:rgba(244,238,226,.75);text-align:center;padding:28px 20px calc(30px + env(safe-area-inset-bottom,0px));font-size:13px;line-height:1.6}
+footer strong{display:block;color:var(--sari);font:800 13px Archivo;letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px}
+footer .upd{margin-top:10px;font-size:11px;opacity:.6}
+
+/* Yükleniyor */
+.sk{height:108px;border-radius:18px;background:linear-gradient(90deg,#ECE3D3 0,#F6F0E6 50%,#ECE3D3 100%);background-size:200% 100%;animation:sk 1.2s infinite;margin-top:10px}
+@keyframes sk{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sk{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero foto" style="--hero:url(arkaplan-2.jpg)">
+    <img src="logo.png" alt="Bi Pilav Bi Makarna logosu" width="132" height="137">
+    <h1>Bi Pilav <span>Bi Makarna</span></h1>
+    <p>Lezzeti hisset</p>
+  </header>
+
+  <label class="search">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="q" type="search" placeholder="Menüde ara… (ör. tavuk, burger)" autocomplete="off" aria-label="Menüde ara">
+  </label>
+
+  <nav class="tabs" id="tabs" aria-label="Kategoriler"><div class="row" id="tabrow"></div></nav>
+
+  <main id="menu">
+    <div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div>
+  </main>
+  <p class="empty" id="empty">Aradığın ürün bulunamadı.</p>
+
+  <footer>
+    <strong>Kampanyalarımız için kasaya veya personele danışın</strong>
+    Fiyatlarımıza KDV dahildir.
+    <div class="upd" id="upd"></div>
+  </footer>
+</div>
+
+<div id="detail" aria-hidden="true">
+  <div class="sheet-bg" data-close></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="d-name">
+    <div class="grab"></div>
+    <img id="d-img" alt="">
+    <h3 id="d-name"></h3>
+    <p class="desc" id="d-desc"></p>
+    <div class="prices" id="d-prices"></div>
+  </div>
+</div>
+
+<script>
+/* ==== AYAR ====
+   Google E-Tablo hazır olunca, tablonun linkindeki uzun kimliği buraya yapıştır:
+   https://docs.google.com/spreadsheets/d/ BURADAKİ_KISIM /edit
+   Boş kalırsa sayfa, klasördeki menu.csv ve kategoriler.csv dosyalarını kullanır. */
+const SHEET_ID = "1xtDAM7K19sBj7QlQWC9e7qWrbjzDjaxefhGNN3OK8aE";
+const TAB_MENU = "Menü";
+const TAB_KAT  = "Kategoriler";
+/* ============== */
+
+const CACHE_KEY = "bpbm-menu-v1";
+
+function parseCSV(text){
+  const rows=[];let row=[],cell="",q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){ if(c=='"'){ if(text[i+1]=='"'){cell+='"';i++} else q=false } else cell+=c }
+    else if(c=='"') q=true;
+    else if(c==','){row.push(cell);cell=""}
+    else if(c=='\n'||c=='\r'){ if(c=='\r'&&text[i+1]=='\n')i++; row.push(cell);rows.push(row);row=[];cell="" }
+    else cell+=c;
+  }
+  if(cell!==""||row.length){row.push(cell);rows.push(row)}
+  const head=(rows.shift()||[]).map(h=>h.trim());
+  return rows.filter(r=>r.some(v=>v.trim()!=="")).map(r=>Object.fromEntries(head.map((h,i)=>[h,(r[i]||"").trim()])));
+}
+
+function sheetURL(tab){
+  return `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(tab)}&t=${Date.now()}`;
+}
+
+async function getText(url,ms=6000){
+  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),ms);
+  try{const r=await fetch(url,{signal:ctl.signal,cache:"no-store"});if(!r.ok)throw new Error(r.status);return await r.text()}
+  finally{clearTimeout(t)}
+}
+
+async function loadData(){
+  if(SHEET_ID){
+    try{
+      // Sekme adı bulunamazsa Google ilk sekmeyi döndürür; bu yüzden içerik başlığa göre kontrol edilir.
+      const [m,k]=await Promise.all([getText(sheetURL(TAB_MENU)),getText(sheetURL(TAB_KAT)).catch(()=>"")]);
+      let kat=parseCSV(k);
+      if(!kat.length||!("Sıra" in kat[0])) kat=parseCSV(await getText("kategoriler.csv"));
+      const data={menu:parseCSV(m),kat,at:Date.now()};
+      if(data.menu.length&&"Ürün" in data.menu[0]){localStorage.setItem(CACHE_KEY,JSON.stringify(data));return data}
+    }catch(e){console.warn("Tablo okunamadı, yedeğe geçiliyor",e)}
+    const c=localStorage.getItem(CACHE_KEY);
+    if(c) return JSON.parse(c);
+  }
+  const [m,k]=await Promise.all([getText("menu.csv"),getText("kategoriler.csv")]);
+  return {menu:parseCSV(m),kat:parseCSV(k),at:null};
+}
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug=s=>s.toLocaleLowerCase("tr").replace(/ı/g,"i").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const fold=s=>(s||"").toLocaleLowerCase("tr").replace(/ı/g,"i").normalize("NFD").replace(/[̀-ͯ]/g,"");
+function fmt(v){const n=Number(String(v).replace(/[^\d.,]/g,"").replace(",","."));return isFinite(n)&&String(v).trim()!==""?n.toLocaleString("tr-TR")+" ₺":esc(v)}
+// E-Tablo'da Foto boşsa ürün adına göre varsayılan fotoğraf
+const FOTO_YEDEK={"chef's special":"chefs-special.jpg","napolitan":"napolitan.jpg","b.b.q soslu tavuk":"bbq-tavuk-tabagi.jpg","kori soslu tavuk":"kori-tavuk-tabagi.jpg","special bowl":"special-bowl.jpg","vejeteryan penne":"vejeteryan-penne.jpg","pesto":"pesto.jpg","fettuccine alfredo":"fettuccine-alfredo.jpg","alfredo penne cola menu":"alfredo-cola-menu.jpg","tavuklu pilav menu":"tavuklu-pilav-menu.jpg","bianco parmesan":"bianco-parmesan.jpg","sporcu pilav menu":"sporcu-pilav-menu.jpg"};
+const FOTO_SURUM="20261213e"; // fotoğraflar değişince bu sayıyı değiştir, telefonlar yenisini çeker
+function photo(it){const f=(it.Foto||"").trim()||FOTO_YEDEK[fold(it["Ürün"]).trim()]||"";return f?f+"?v="+FOTO_SURUM:""}
+function badgeClass(t){const s=fold(t);return s.includes("yeni")?"yeni":s.includes("aci")?"aci":s.includes("sef")?"sef":""}
+
+function pricesHTML(it,k){
+  const p=[];const l1=k["Fiyat 1 Adı"],l2=k["Fiyat 2 Adı"];
+  if(it["Fiyat 1"])p.push(`<span class="price">${l1?`<small>${esc(l1)}</small>`:""}${fmt(it["Fiyat 1"])}</span>`);
+  if(it["Fiyat 2"])p.push(`<span class="price">${l2?`<small>${esc(l2)}</small>`:""}${fmt(it["Fiyat 2"])}</span>`);
+  if(!p.length)p.push(`<span class="price sor">Fiyat için personele sorun</span>`);
+  return p.join("");
+}
+
+let ALL=[];
+function render(data){
+  const kats=[...data.kat].sort((a,b)=>(+a["Sıra"]||99)-(+b["Sıra"]||99));
+  // Tabloda olup Kategoriler sekmesinde olmayan kategoriler de görünsün
+  [...new Set(data.menu.map(m=>m.Kategori))].forEach(n=>{if(n&&!kats.find(k=>k.Kategori===n))kats.push({Kategori:n})});
+  const main=document.getElementById("menu"),row=document.getElementById("tabrow");
+  main.innerHTML="";row.innerHTML="";ALL=[];
+  kats.forEach(k=>{
+    const items=data.menu.filter(m=>m.Kategori===k.Kategori&&fold(m.Durum)!=="gizle");
+    if(!items.length)return;
+    const id="k-"+slug(k.Kategori);
+    row.insertAdjacentHTML("beforeend",`<button class="tab" data-for="${id}">${esc(k.Kategori)}</button>`);
+    const legend=k["Fiyat 1 Adı"]&&k["Fiyat 2 Adı"]?`<div class="legend">${esc(k["Fiyat 1 Adı"])} / ${esc(k["Fiyat 2 Adı"])}</div>`:"";
+    const sec=document.createElement("section");sec.id=id;
+    sec.innerHTML=`<div class="sec-head"><h2>${esc(k.Kategori)}</h2>${legend}</div>
+      ${k["Alt Başlık"]?`<p class="sub">${esc(k["Alt Başlık"])}</p>`:""}
+      <div class="items"></div>
+      ${k.Not?`<div class="note">${esc(k.Not)}</div>`:""}`;
+    const box=sec.querySelector(".items");
+    items.forEach(it=>{
+      const img=photo(it),out=fold(it.Durum).startsWith("tuken");
+      const tags=(it.Etiket||"").split(/[,;]/).map(s=>s.trim()).filter(Boolean)
+        .map(t=>`<span class="badge ${badgeClass(t)}">${esc(t)}</span>`).join("");
+      const el=document.createElement(img?"button":"div");
+      el.className="item"+(img?" has-img":"")+(out?" tukendi":"");
+      el.innerHTML=`${img?`<img class="thumb" src="${esc(img)}" alt="${esc(it["Ürün"])}" loading="lazy" width="84" height="84">`:""}
+        <div class="body"><div class="name">${esc(it["Ürün"])} ${tags}</div>
+        ${it["Açıklama"]?`<div class="desc">${esc(it["Açıklama"])}</div>`:""}
+        <div class="prices">${pricesHTML(it,k)}</div></div>`;
+      if(img)el.addEventListener("click",()=>openDetail(it,k,img));
+      box.appendChild(el);
+      ALL.push({el,sec,txt:fold(it["Ürün"]+" "+it["Açıklama"]+" "+k.Kategori)});
+    });
+    main.appendChild(sec);
+  });
+  document.getElementById("upd").textContent=data.at?"Son güncelleme: "+new Date(data.at).toLocaleString("tr-TR",{dateStyle:"short",timeStyle:"short"}):"";
+  setupTabs();
+}
+
+function setupTabs(){
+  const tabs=[...document.querySelectorAll(".tab")];
+  tabs.forEach(t=>t.addEventListener("click",()=>{document.getElementById(t.dataset.for).scrollIntoView({behavior:"smooth",block:"start"})}));
+  const setOn=id=>tabs.forEach(t=>{const on=t.dataset.for===id;if(on&&!t.classList.contains("on")){const r=t.parentElement;r.scrollTo({left:t.offsetLeft-(r.clientWidth-t.offsetWidth)/2,behavior:"smooth"})}t.classList.toggle("on",on)});
+  const secs=[...document.querySelectorAll("main section")];
+  const onScroll=()=>{
+    let cur=secs[0];for(const s of secs){if(s.getBoundingClientRect().top<120)cur=s}
+    if(window.innerHeight+scrollY>=document.body.scrollHeight-4)cur=secs[secs.length-1];
+    if(cur)setOn(cur.id);
+    document.getElementById("tabs").classList.toggle("stuck",document.getElementById("tabs").getBoundingClientRect().top<=0);
+  };
+  addEventListener("scroll",onScroll,{passive:true});onScroll();
+}
+
+document.getElementById("q").addEventListener("input",e=>{
+  const q=fold(e.target.value.trim());let any=false;
+  const secShown=new Map();
+  ALL.forEach(a=>{const ok=!q||a.txt.includes(q);a.el.style.display=ok?"":"none";if(ok){any=true;secShown.set(a.sec,true)}});
+  document.querySelectorAll("main section").forEach(s=>s.style.display=secShown.get(s)?"":"none");
+  document.getElementById("empty").style.display=any?"none":"block";
+});
+
+const det=document.getElementById("detail");
+function openDetail(it,k,img){
+  document.getElementById("d-img").src=img;document.getElementById("d-img").alt=it["Ürün"];
+  document.getElementById("d-name").textContent=it["Ürün"];
+  document.getElementById("d-desc").textContent=it["Açıklama"]||"";
+  document.getElementById("d-prices").innerHTML=pricesHTML(it,k);
+  document.body.classList.add("open");det.setAttribute("aria-hidden","false");
+}
+function closeDetail(){document.body.classList.remove("open");det.setAttribute("aria-hidden","true")}
+det.addEventListener("click",e=>{if(e.target.hasAttribute("data-close"))closeDetail()});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeDetail()});
+let y0=null;const sh=det.querySelector(".sheet");
+sh.addEventListener("touchstart",e=>y0=e.touches[0].clientY,{passive:true});
+sh.addEventListener("touchend",e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>60)closeDetail();y0=null});
+
+loadData().then(render).catch(e=>{document.getElementById("menu").innerHTML='<p class="empty" style="display:block">Menü yüklenemedi. Lütfen sayfayı yenileyin.</p>';console.error(e)});
+</script>
+</body>
+</html>

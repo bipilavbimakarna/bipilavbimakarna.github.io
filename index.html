@@ -196,7 +196,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const slug=s=>s.toLocaleLowerCase("tr").replace(/ı/g,"i").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const fold=s=>(s||"").toLocaleLowerCase("tr").replace(/ı/g,"i").normalize("NFD").replace(/[̀-ͯ]/g,"");
 function fmt(v){const n=Number(String(v).replace(/[^\d.,]/g,"").replace(",","."));return isFinite(n)&&String(v).trim()!==""?n.toLocaleString("tr-TR")+" ₺":esc(v)}
-function photo(f){if(!f)return"";return f}
+// E-Tablo'da Foto boşsa ürün adına göre varsayılan fotoğraf
+const FOTO_YEDEK={"chef's special":"chefs-special.jpg","napolitan":"napolitan.jpg","b.b.q soslu tavuk":"bbq-tavuk-tabagi.jpg","kori soslu tavuk":"kori-tavuk-tabagi.jpg"};
+function photo(it){const f=(it.Foto||"").trim();if(f)return f;return FOTO_YEDEK[fold(it["Ürün"]).trim()]||""}
 function badgeClass(t){const s=fold(t);return s.includes("yeni")?"yeni":s.includes("aci")?"aci":s.includes("sef")?"sef":""}
 
 function pricesHTML(it,k){
@@ -227,7 +229,7 @@ function render(data){
       ${k.Not?`<div class="note">${esc(k.Not)}</div>`:""}`;
     const box=sec.querySelector(".items");
     items.forEach(it=>{
-      const img=photo(it.Foto),out=fold(it.Durum).startsWith("tuken");
+      const img=photo(it),out=fold(it.Durum).startsWith("tuken");
       const tags=(it.Etiket||"").split(/[,;]/).map(s=>s.trim()).filter(Boolean)
         .map(t=>`<span class="badge ${badgeClass(t)}">${esc(t)}</span>`).join("");
       const el=document.createElement(img?"button":"div");
